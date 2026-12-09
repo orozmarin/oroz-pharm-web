@@ -12,7 +12,7 @@ import RelatedCategoriesGrid from "@/components/products/RelatedCategoriesGrid";
 import { ArrowLeft } from "lucide-react";
 import type { ProductCategory, Product, Subcategory } from "@/types/views";
 import type { Category } from "@/payload-types";
-import { getImageUrl } from "@/lib/utils";
+import { cleanText, displayName, getImageUrl } from "@/lib/utils";
 import { categoryContent } from "@/data/categoryContent";
 import { locations } from "@/data/locations";
 import JsonLd from "@/components/seo/JsonLd";
@@ -150,12 +150,12 @@ export default async function CategoryPage({ params }: Props) {
       typeof doc.subcategory === "object" && doc.subcategory !== null
         ? String(doc.subcategory.id)
         : String(doc.subcategory ?? ""),
-    name: doc.name,
+    name: displayName(doc.name),
     manufacturer:
       typeof doc.manufacturer === "object" && doc.manufacturer !== null
         ? doc.manufacturer.name
         : "",
-    description: doc.description ?? "",
+    description: cleanText(doc.description),
     age: doc.age ?? undefined,
     purpose: doc.purpose ?? undefined,
     instructions: doc.instructions,

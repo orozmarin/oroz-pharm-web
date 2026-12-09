@@ -7,7 +7,7 @@ import config from "@payload-config";
 import { ChevronRight, BookOpen } from "lucide-react";
 import { RichText } from "@payloadcms/richtext-lexical/react";
 import type { SerializedEditorState } from "lexical";
-import { getImageUrl } from "@/lib/utils";
+import { cleanText, displayName, getImageUrl } from "@/lib/utils";
 import type { Product } from "@/types/views";
 import RelatedProductsSlider from "@/components/products/RelatedProductsSlider";
 import JsonLd from "@/components/seo/JsonLd";
@@ -43,13 +43,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // notFound() ovdje (a ne samo u stranici) daje pravi HTTP 404 umjesto 200.
   if (!doc) notFound();
   const canonicalPath = `/proizvodi/${productCategorySlug(doc) ?? category}/${slug}`;
-  const description = metaDescription(doc.description);
+  const description = metaDescription(cleanText(doc.description));
   return {
-    title: doc.name,
+    title: displayName(doc.name),
     description,
     alternates: { canonical: canonicalPath },
     openGraph: openGraph({
-      title: doc.name,
+      title: displayName(doc.name),
       description,
       url: canonicalPath,
       images: getImageUrl(doc.image, ""),
@@ -110,12 +110,12 @@ export default async function ProductPage({ params }: Props) {
       typeof p.subcategory === "object" && p.subcategory !== null
         ? String(p.subcategory.id)
         : String(p.subcategory ?? ""),
-    name: p.name,
+    name: displayName(p.name),
     manufacturer:
       typeof p.manufacturer === "object" && p.manufacturer !== null
         ? p.manufacturer.name
         : "",
-    description: p.description ?? "",
+    description: cleanText(p.description),
     instructions: p.instructions,
     image: getImageUrl(p.image, FALLBACK_IMAGE),
   }));
@@ -127,7 +127,7 @@ export default async function ProductPage({ params }: Props) {
           { name: "Početna", path: "/" },
           { name: "Proizvodi", path: "/proizvodi" },
           { name: categoryName, path: `/proizvodi/${categorySlug}` },
-          { name: doc.name, path: `/proizvodi/${categorySlug}/${productSlug}` },
+          { name: displayName(doc.name), path: `/proizvodi/${categorySlug}/${productSlug}` },
         ])}
       />
       {/* Breadcrumb */}
@@ -156,7 +156,7 @@ export default async function ProductPage({ params }: Props) {
             <ChevronRight size={14} />
           </li>
           <li className="hidden sm:block text-gray-500 truncate max-w-xs">
-            {doc.name}
+            {displayName(doc.name)}
           </li>
         </ol>
       </nav>
@@ -169,7 +169,7 @@ export default async function ProductPage({ params }: Props) {
             <div className="relative aspect-square rounded-2xl overflow-hidden bg-white border border-green-100 shadow-sm">
               <Image
                 src={image}
-                alt={doc.name}
+                alt={displayName(doc.name)}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-contain mix-blend-multiply"
@@ -186,11 +186,11 @@ export default async function ProductPage({ params }: Props) {
               </span>
             )}
             <h1 className="text-3xl md:text-4xl font-bold text-green-900 font-heading leading-tight">
-              {doc.name}
+              {displayName(doc.name)}
             </h1>
             {doc.description && (
-              <p className="text-gray-600 text-lg leading-relaxed">
-                {doc.description}
+              <p className="text-gray-600 text-lg leading-relaxed whitespace-pre-line">
+                {cleanText(doc.description)}
               </p>
             )}
             {doc.instructions && (
