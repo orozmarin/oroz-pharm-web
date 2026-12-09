@@ -67,7 +67,7 @@ async function main() {
     // Veze koje su naknadno ocijenjene kao pogrešne i uklonjene iz JSON-a.
     await client.query(
       `DELETE FROM products_luceed_artikli WHERE _parent_id IN (SELECT id FROM products WHERE slug = ANY($1))`,
-      [["hussar-od", "skare-za-zivicu"]]
+      [["skare-za-zivicu"]]
     );
     for (const { slug, luceedArtikli } of veze) {
       const { rows } = await client.query("SELECT id FROM products WHERE slug = $1", [slug]);
