@@ -364,31 +364,6 @@
   ]
  },
  {
-  "slug": "skare-za-zivicu",
-  "luceedArtikli": [
-   {
-    "sifra": "223",
-    "oznaka": ""
-   },
-   {
-    "sifra": "2794",
-    "oznaka": ""
-   },
-   {
-    "sifra": "10734",
-    "oznaka": ""
-   },
-   {
-    "sifra": "9394",
-    "oznaka": ""
-   },
-   {
-    "sifra": "2860",
-    "oznaka": ""
-   }
-  ]
- },
- {
   "slug": "grablje-za-lisce-rastezljive-s-aluminij-drskom",
   "luceedArtikli": [
    {
@@ -474,7 +449,7 @@
   "luceedArtikli": [
    {
     "sifra": "4504",
-    "oznaka": "3 kg"
+    "oznaka": ""
    }
   ]
  },
@@ -528,11 +503,7 @@
   "luceedArtikli": [
    {
     "sifra": "3995",
-    "oznaka": "4 kg"
-   },
-   {
-    "sifra": "7254",
-    "oznaka": "4 kg"
+    "oznaka": ""
    }
   ]
  },
@@ -550,7 +521,7 @@
   "luceedArtikli": [
    {
     "sifra": "7254",
-    "oznaka": "4 kg"
+    "oznaka": ""
    }
   ]
  },
@@ -595,7 +566,7 @@
   "luceedArtikli": [
    {
     "sifra": "12141",
-    "oznaka": "4 kg"
+    "oznaka": ""
    }
   ]
  },
@@ -738,7 +709,7 @@
   "luceedArtikli": [
    {
     "sifra": "10316",
-    "oznaka": "10 kg"
+    "oznaka": ""
    }
   ]
  },
@@ -1217,10 +1188,6 @@
    {
     "sifra": "12146",
     "oznaka": "150 ml"
-   },
-   {
-    "sifra": "14936",
-    "oznaka": "1 L"
    }
   ]
  },
@@ -1422,27 +1389,6 @@
   ]
  },
  {
-  "slug": "hussar-od",
-  "luceedArtikli": [
-   {
-    "sifra": "5683",
-    "oznaka": "1 L"
-   },
-   {
-    "sifra": "4589",
-    "oznaka": "100 ml"
-   },
-   {
-    "sifra": "3883",
-    "oznaka": "3 kg"
-   },
-   {
-    "sifra": "3096",
-    "oznaka": "300 g"
-   }
-  ]
- },
- {
   "slug": "hussar-star",
   "luceedArtikli": [
    {
@@ -1640,7 +1586,7 @@
   "luceedArtikli": [
    {
     "sifra": "7871",
-    "oznaka": "3 kg"
+    "oznaka": ""
    }
   ]
  },
@@ -1920,10 +1866,6 @@
   "slug": "sivanto-energy-1l",
   "luceedArtikli": [
    {
-    "sifra": "17790",
-    "oznaka": "10 ml"
-   },
-   {
     "sifra": "17786",
     "oznaka": "1 L"
    }
@@ -2106,6 +2048,96 @@
    {
     "sifra": "579",
     "oznaka": "600 kg"
+   }
+  ]
+ },
+ {
+  "slug": "multi-comp-base-14-13-20",
+  "luceedArtikli": [
+   {
+    "sifra": "5105",
+    "oznaka": "25 kg"
+   }
+  ]
+ },
+ {
+  "slug": "kony-junior",
+  "luceedArtikli": [
+   {
+    "sifra": "8399",
+    "oznaka": "7 kg"
+   }
+  ]
+ },
+ {
+  "slug": "vingo-bs-750ic",
+  "luceedArtikli": [
+   {
+    "sifra": "7499",
+    "oznaka": ""
+   }
+  ]
+ },
+ {
+  "slug": "vinkoprom-vingo-139",
+  "luceedArtikli": [
+   {
+    "sifra": "6716",
+    "oznaka": ""
+   }
+  ]
+ },
+ {
+  "slug": "bonni-m-forte",
+  "luceedArtikli": [
+   {
+    "sifra": "2523",
+    "oznaka": "10 kg"
+   }
+  ]
+ },
+ {
+  "slug": "duet-turbo",
+  "luceedArtikli": [
+   {
+    "sifra": "3572",
+    "oznaka": "1 L"
+   }
+  ]
+ },
+ {
+  "slug": "dkc5709",
+  "luceedArtikli": [
+   {
+    "sifra": "4718",
+    "oznaka": "80 MK"
+   }
+  ]
+ },
+ {
+  "slug": "dkc5206",
+  "luceedArtikli": [
+   {
+    "sifra": "8392",
+    "oznaka": "80 MK"
+   }
+  ]
+ },
+ {
+  "slug": "dkc5182",
+  "luceedArtikli": [
+   {
+    "sifra": "8544",
+    "oznaka": "50 MK"
+   }
+  ]
+ },
+ {
+  "slug": "tora-turbo-cereals",
+  "luceedArtikli": [
+   {
+    "sifra": "11699",
+    "oznaka": "10 L"
    }
   ]
  }
