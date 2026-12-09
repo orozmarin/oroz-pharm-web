@@ -16,6 +16,7 @@ import { cleanText, displayName, getImageUrl } from "@/lib/utils";
 import { categoryContent } from "@/data/categoryContent";
 import { locations } from "@/data/locations";
 import JsonLd from "@/components/seo/JsonLd";
+import { getCijeneZaKartice } from "@/lib/cjenik";
 import { breadcrumbJsonLd, metaDescription, openGraph } from "@/lib/seo";
 
 const FALLBACK_IMAGE =
@@ -142,7 +143,12 @@ export default async function CategoryPage({ params }: Props) {
     normalizeCategory(doc, subsByCategoryId.get(String(doc.id)) ?? [])
   );
 
-  const products: Product[] = productDocs.map((doc) => ({
+  const { datum: cijenaDatum, cijene } = await getCijeneZaKartice(
+    productDocs.map((d) => d.luceedArtikli)
+  );
+
+  const products: Product[] = productDocs.map((doc, i) => ({
+    cijena: cijene[i] ?? undefined,
     id: String(doc.id),
     slug: doc.slug,
     categorySlug: slug,
@@ -220,7 +226,7 @@ export default async function CategoryPage({ params }: Props) {
       {category.slug === "perad" ? (
         <PoultryGrid subcategories={category.subcategories} products={products} />
       ) : (
-        <CategoryDetailClient category={category} products={products} />
+        <CategoryDetailClient category={category} products={products} cijenaDatum={cijenaDatum} />
       )}
 
       {content && (

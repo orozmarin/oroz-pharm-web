@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import ProductCard from "@/components/products/ProductCard";
+import CijenaNapomena from "@/components/products/CijenaNapomena";
 import { searchProducts } from "@/lib/search";
 
 export const dynamic = "force-dynamic";
@@ -23,9 +24,9 @@ export default async function SearchPage({ searchParams }: Props) {
   const currentPage = Math.max(1, parseInt(page, 10) || 1);
   const offset = (currentPage - 1) * PAGE_SIZE;
 
-  const { products, total } =
+  const { products, total, cijenaDatum } =
     query.length >= 2
-      ? await searchProducts(query, { limit: PAGE_SIZE, offset })
+      ? await searchProducts(query, { limit: PAGE_SIZE, offset, withPrices: true })
       : { products: [], total: 0 };
 
   const totalPages = Math.ceil(total / PAGE_SIZE);
@@ -59,6 +60,7 @@ export default async function SearchPage({ searchParams }: Props) {
               <ProductCard key={p.id} product={p} priority={i < 8} />
             ))}
           </div>
+          {products.some((x) => x.cijena) && <CijenaNapomena datum={cijenaDatum} />}
 
           {totalPages > 1 && (
             <div className="flex flex-wrap items-center justify-center gap-2 mt-12">

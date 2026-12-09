@@ -2,6 +2,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import type { Pool } from "pg";
 import type { Product } from "@/types/views";
+import { getCijeneZaKartice } from "@/lib/cjenik";
 import { cleanText, displayName, getImageUrl } from "@/lib/utils";
 
 const FALLBACK_IMAGE =
@@ -11,6 +12,8 @@ const SIMILARITY_THRESHOLD = 0.3;
 export interface SearchResult {
   products: Product[];
   total: number;
+  /** ISO datum cjenika; null ako nijedan rezultat nema cijenu. */
+  cijenaDatum?: string | null;
 }
 
 const MATCH_SQL = `
@@ -37,7 +40,12 @@ const COUNT_SQL = `
 
 export async function searchProducts(
   rawQuery: string,
-  { limit = 8, offset = 0, countTotal = true }: { limit?: number; offset?: number; countTotal?: boolean } = {}
+  {
+    limit = 8,
+    offset = 0,
+    countTotal = true,
+    withPrices = false,
+  }: { limit?: number; offset?: number; countTotal?: boolean; withPrices?: boolean } = {}
 ): Promise<SearchResult> {
   const q = rawQuery.trim();
   if (q.length < 2) return { products: [], total: 0 };
@@ -69,10 +77,14 @@ export async function searchProducts(
 
   // Sačuvaj SQL poredak (relevantnost).
   const byId = new Map(docs.map((d) => [Number(d.id), d]));
-  const products: Product[] = ids
+  const ordered = ids
     .map((id) => byId.get(id))
-    .filter((d): d is NonNullable<typeof d> => Boolean(d))
-    .map((doc) => ({
+    .filter((d): d is NonNullable<typeof d> => Boolean(d));
+  const { datum: cijenaDatum, cijene } = withPrices
+    ? await getCijeneZaKartice(ordered.map((d) => d.luceedArtikli))
+    : { datum: null, cijene: [] as never[] };
+  const products: Product[] = ordered.map((doc, i) => ({
+      cijena: cijene[i] ?? undefined,
       id: String(doc.id),
       slug: doc.slug,
       categorySlug:
@@ -106,5 +118,5 @@ export async function searchProducts(
       ),
     }));
 
-  return { products, total };
+  return { products, total, cijenaDatum };
 }

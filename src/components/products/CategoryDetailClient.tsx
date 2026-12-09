@@ -4,6 +4,7 @@ import { useState, useMemo, useCallback, useRef } from "react";
 import Image from "next/image";
 import type { ProductCategory, Product, Subcategory } from "@/types/views";
 import ProductCard from "./ProductCard";
+import CijenaNapomena from "./CijenaNapomena";
 import Button from "@/components/shared/Button";
 
 const PAGE_SIZE = 16; // 4 rows × 4 columns
@@ -11,6 +12,8 @@ const PAGE_SIZE = 16; // 4 rows × 4 columns
 interface Props {
   category: ProductCategory;
   products: Product[];
+  /** ISO datum cjenika; null ako nijedan proizvod nema cijenu. */
+  cijenaDatum?: string | null;
 }
 
 // ─── Showcase block for "izlog asortimana" subcategories ─────────────────────
@@ -51,7 +54,7 @@ function ShowcaseBlock({ sub }: ShowcaseBlockProps) {
 
 // ─── Main client component ───────────────────────────────────────────────────
 
-export default function CategoryDetailClient({ category, products }: Props) {
+export default function CategoryDetailClient({ category, products, cijenaDatum }: Props) {
   // Split subcategories into regular (filterable) and showcase
   const regularSubs = useMemo(
     () => category.subcategories.filter((s) => !s.isShowcase),
@@ -215,6 +218,7 @@ export default function CategoryDetailClient({ category, products }: Props) {
               <ProductCard key={product.id} product={product} priority={i < 8} />
             ))}
           </div>
+          {paginated.some((x) => x.cijena) && <CijenaNapomena datum={cijenaDatum} />}
 
           {/* Pagination */}
           {totalPages > 1 && (

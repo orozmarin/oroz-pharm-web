@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Bird } from "lucide-react";
 import type { Product } from "@/types/views";
+import { formatEur } from "@/lib/cjenik";
 
 interface Props {
   product: Product;
@@ -63,13 +64,32 @@ export default function ProductCard({ product, priority = false }: Props) {
           {product.name}
         </h3>
         {product.description && (
-          <p className="text-gray-500 text-sm line-clamp-2 flex-1">
+          <p className="text-gray-500 text-sm line-clamp-3">
             {product.description}
           </p>
         )}
-        <span className="text-green-700 text-sm font-medium mt-1">
-          {isPoultry ? "Pogledaj ponudu" : "Detalji →"}
-        </span>
+        <div className="mt-auto pt-1 flex items-baseline justify-between gap-3">
+          {product.cijena && !isPoultry ? (
+            <div>
+              <div className="font-sans text-xl font-semibold tabular-nums text-[#1a3a1c]">
+                {product.cijena.vise && (
+                  <span className="mr-1.5 text-[13px] font-normal text-[#6b7280]">od</span>
+                )}
+                {formatEur(product.cijena.mpc)}
+              </div>
+              {product.cijena.bazna !== null && (
+                <div className="mt-[3px] text-xs font-normal text-[#6b7280]">
+                  Bazna cijena: {formatEur(product.cijena.bazna)}
+                </div>
+              )}
+            </div>
+          ) : (
+            <span />
+          )}
+          <span className="shrink-0 text-green-700 text-sm font-medium">
+            {isPoultry ? "Pogledaj ponudu" : "Detalji →"}
+          </span>
+        </div>
       </div>
     </Link>
   );

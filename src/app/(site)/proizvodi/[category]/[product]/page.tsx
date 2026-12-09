@@ -10,7 +10,7 @@ import type { SerializedEditorState } from "lexical";
 import { cleanText, displayName, getImageUrl } from "@/lib/utils";
 import type { Product } from "@/types/views";
 import PriceBlock from "@/components/products/PriceBlock";
-import { getCijene } from "@/lib/cjenik";
+import { getCijene, getCijeneZaKartice } from "@/lib/cjenik";
 import RelatedProductsSlider from "@/components/products/RelatedProductsSlider";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, metaDescription, openGraph } from "@/lib/seo";
@@ -105,7 +105,12 @@ export default async function ProductPage({ params }: Props) {
       ? doc.manufacturer.name
       : null;
 
-  const relatedProducts: Product[] = relatedDocs.map((p) => ({
+  const { datum: relatedDatum, cijene: relatedCijene } = await getCijeneZaKartice(
+    relatedDocs.map((p) => p.luceedArtikli)
+  );
+
+  const relatedProducts: Product[] = relatedDocs.map((p, i) => ({
+    cijena: relatedCijene[i] ?? undefined,
     id: String(p.id),
     slug: p.slug,
     categorySlug,
@@ -224,6 +229,7 @@ export default async function ProductPage({ params }: Props) {
               products={relatedProducts}
               categorySlug={categorySlug}
               categoryName={categoryName}
+              cijenaDatum={relatedDatum}
             />
           </div>
         </section>
