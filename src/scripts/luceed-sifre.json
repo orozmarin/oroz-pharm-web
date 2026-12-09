@@ -915,16 +915,16 @@
   "slug": "ortiva-top",
   "luceedArtikli": [
    {
+    "sifra": "8146",
+    "oznaka": "500 ml"
+   },
+   {
     "sifra": "3973",
     "oznaka": "250 ml"
    },
    {
     "sifra": "9690",
     "oznaka": "1 L"
-   },
-   {
-    "sifra": "8146",
-    "oznaka": "500 ml"
    }
   ]
  },
