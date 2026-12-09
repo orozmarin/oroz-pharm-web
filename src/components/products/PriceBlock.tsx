@@ -5,37 +5,40 @@ export default function PriceBlock({ cijene }: { cijene: Cijene }) {
   const [glavno, ...ostala] = cijene.redovi;
 
   return (
-    <div className="pt-5 border-t border-green-100">
-      <p className="text-sm text-gray-500">
+    <div className="flex flex-col gap-1.5 border-t border-[#dcebd9] pt-[22px] font-sans">
+      <p className="text-sm text-[#6b7280]">
         {glavno.oznaka ? `Cijena, pakiranje ${glavno.oznaka}` : "Cijena"}
       </p>
-      <p className="mt-1 text-4xl font-bold text-green-900 font-heading leading-none">
+      <p className="text-[46px] font-semibold leading-none tabular-nums text-[#1a3a1c]">
         {formatEur(glavno.mpc)}
       </p>
       {glavno.bazna !== null && (
-        <p className="mt-2 text-sm text-gray-500">Bazna cijena: {formatEur(glavno.bazna)}</p>
+        <p className="mt-1 text-sm text-[#6b7280]">Bazna cijena: {formatEur(glavno.bazna)}</p>
       )}
 
       {ostala.length > 0 && (
-        <div className="mt-6">
-          <p className="text-sm font-semibold text-green-900">Ostala pakiranja</p>
-          <ul className="mt-2 divide-y divide-green-100 text-sm">
+        <div className="mt-[22px]">
+          <p className="pb-1.5 text-sm font-semibold text-[#1a3a1c]">Ostala pakiranja</p>
+          <div className="grid grid-cols-[1fr_auto_auto] gap-x-8 text-[15px] tabular-nums">
+            <span className="border-t border-[#e6f0e3] pb-1 pt-2.5 text-xs text-[#6b7280]">Pakiranje</span>
+            <span className="border-t border-[#e6f0e3] pb-1 pt-2.5 text-right text-xs text-[#6b7280]">Cijena</span>
+            <span className="border-t border-[#e6f0e3] pb-1 pt-2.5 text-right text-xs text-[#6b7280]">Bazna cijena</span>
             {ostala.map((r, i) => (
-              <li key={`${r.oznaka}-${i}`} className="flex items-baseline justify-between gap-4 py-2">
-                <span className="text-gray-700">{r.oznaka || "Pakiranje"}</span>
-                <span className="text-right">
-                  <span className="font-semibold text-green-900">{formatEur(r.mpc)}</span>
-                  {r.bazna !== null && (
-                    <span className="ml-3 text-gray-500">bazna {formatEur(r.bazna)}</span>
-                  )}
+              <div key={`${r.oznaka}-${i}`} className="contents">
+                <span className="border-t border-[#e6f0e3] py-2.5 text-[#374151]">{r.oznaka || "Pakiranje"}</span>
+                <b className="border-t border-[#e6f0e3] py-2.5 text-right font-semibold text-[#1a3a1c]">
+                  {formatEur(r.mpc)}
+                </b>
+                <span className="border-t border-[#e6f0e3] py-2.5 text-right text-[#6b7280]">
+                  {r.bazna !== null ? formatEur(r.bazna) : "—"}
                 </span>
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       )}
 
-      <p className="mt-4 text-xs text-gray-400">Cijene vrijede na dan {formatDatum(cijene.datum)}</p>
+      <p className="mt-3 text-xs text-[#6b7280]">Cijene vrijede na dan {formatDatum(cijene.datum)}.</p>
     </div>
   );
 }
