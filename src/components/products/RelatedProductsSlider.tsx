@@ -4,18 +4,21 @@ import { useRef } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import ProductCard from "./ProductCard";
+import CijenaNapomena from "./CijenaNapomena";
 import type { Product } from "@/types/views";
 
 interface Props {
   products: Product[];
   categorySlug: string;
   categoryName: string;
+  cijenaDatum?: string | null;
 }
 
 export default function RelatedProductsSlider({
   products,
   categorySlug,
   categoryName,
+  cijenaDatum,
 }: Props) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -79,6 +82,7 @@ export default function RelatedProductsSlider({
           </Link>
         </div>
       </div>
+      {products.some((x) => x.cijena) && <CijenaNapomena datum={cijenaDatum} />}
     </div>
   );
 }

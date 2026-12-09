@@ -60,4 +60,6 @@ export interface Product {
   purpose?: string;
   instructions: unknown; // Lexical SerializedEditorState from Payload
   image: string;
+  /** Cijena za karticu (izračunata na serveru iz cjenika); nema je ako cijena nije dostupna. */
+  cijena?: { mpc: number; bazna: number | null; vise: boolean };
 }

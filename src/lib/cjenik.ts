@@ -164,3 +164,33 @@ export function formatDatum(iso: string): string {
   const [y, m, d] = iso.split("-");
   return `${d}.${m}.${y}.`;
 }
+
+/** Sažeta cijena za karticu proizvoda (props za klijentske komponente). */
+export interface KarticaCijena {
+  mpc: number;
+  bazna: number | null;
+  /** Više pakiranja u cjeniku: prikazuje se "od" i najniža MPC. */
+  vise: boolean;
+}
+
+/**
+ * Cijene za kartice više proizvoda odjednom. Cjenik je memoiziran pa je
+ * jedan dohvat za cijeli popis. Datum je null ako nijedan proizvod nema cijenu.
+ */
+export async function getCijeneZaKartice(
+  popis: ({ sifra: string; oznaka?: string | null }[] | null | undefined)[]
+): Promise<{ datum: string | null; cijene: (KarticaCijena | null)[] }> {
+  const rezultati = await Promise.all(popis.map((a) => getCijene(a)));
+  let datum: string | null = null;
+  const cijene = rezultati.map((c) => {
+    if (!c) return null;
+    datum = c.datum;
+    const najjeftiniji = c.redovi.reduce((a, b) => (b.mpc < a.mpc ? b : a));
+    return {
+      mpc: najjeftiniji.mpc,
+      bazna: najjeftiniji.bazna,
+      vise: c.redovi.length > 1,
+    };
+  });
+  return { datum, cijene };
+}
