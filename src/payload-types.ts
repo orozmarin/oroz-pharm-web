@@ -160,6 +160,13 @@ export interface Product {
     };
     [k: string]: unknown;
   } | null;
+  luceedArtikli?:
+    | {
+        sifra: string;
+        oznaka?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   image?: number | Media | null;
   updatedAt: string;
   createdAt: string;
