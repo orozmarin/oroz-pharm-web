@@ -22,3 +22,25 @@ export function getImageUrl(
   }
   return fallback;
 }
+
+/** Uklanja Excelove escape sekvence (npr. "_x000D_" = CR) iz uvezenih tekstova. */
+export function cleanText(text: string | null | undefined): string {
+  return (text ?? "")
+    .replace(/_x000D_\r?\n?/gi, "\n")
+    .replace(/_x000A_/gi, "\n")
+    .replace(/[ \t]+\n/g, "\n")
+    .trim();
+}
+
+/** Naziv proizvoda za prikaz na webu, bez veličine (br. 45, vel. 10) i oznake dobavljača. */
+export function displayName(name: string): string {
+  let s = name;
+  s = s.replace(/[\s,]*\bbr(?:\.\s*|\s+)\d{2}(?:-\d{2})?\b/gi, "");
+  s = s.replace(/[\s,]*\b(?:vel\.?|v-)\s*-?\s*\d{1,2}(?:-\d{2})?\b/gi, "");
+  if (/^(čizme|cipele|kaljače)/i.test(s)) s = s.replace(/[\s,-]+\d{2}$/, "");
+  return s
+    .replace(/\s*-\s*Salva\s*$/i, "")
+    .replace(/[\s,-]+$/, "")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}

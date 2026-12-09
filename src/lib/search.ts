@@ -2,7 +2,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import type { Pool } from "pg";
 import type { Product } from "@/types/views";
-import { getImageUrl } from "@/lib/utils";
+import { cleanText, displayName, getImageUrl } from "@/lib/utils";
 
 const FALLBACK_IMAGE =
   "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&q=80";
@@ -83,12 +83,12 @@ export async function searchProducts(
         typeof doc.subcategory === "object" && doc.subcategory !== null
           ? String(doc.subcategory.id)
           : String(doc.subcategory ?? ""),
-      name: doc.name,
+      name: displayName(doc.name),
       manufacturer:
         typeof doc.manufacturer === "object" && doc.manufacturer !== null
           ? doc.manufacturer.name
           : "",
-      description: doc.description ?? "",
+      description: cleanText(doc.description),
       instructions: doc.instructions,
       // Za perad se šalje prazan string kad fotke nema (dvije šifre trenutno
       // nemaju fotku), isti obrazac kao src/app/(site)/proizvodi/[category]/page.tsx:152.
