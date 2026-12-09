@@ -1306,19 +1306,6 @@
   ]
  },
  {
-  "slug": "sivanto-energy",
-  "luceedArtikli": [
-   {
-    "sifra": "17786",
-    "oznaka": "1 L"
-   },
-   {
-    "sifra": "17790",
-    "oznaka": "10 ml"
-   }
-  ]
- },
- {
   "slug": "sivanto-prime",
   "luceedArtikli": [
    {
@@ -1881,6 +1868,10 @@
    {
     "sifra": "17786",
     "oznaka": "1 L"
+   },
+   {
+    "sifra": "17790",
+    "oznaka": "10 ml"
    }
   ]
  },
