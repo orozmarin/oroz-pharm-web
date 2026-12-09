@@ -1,15 +1,8 @@
-import { formatDatum, formatEur, type Cijene, type CijenaRedak } from "@/lib/cjenik";
-
-/** Glavno pakiranje: standardno 1 L / 1 kg ako postoji, inače prvo po redoslijedu u adminu. */
-function izaberiGlavno(redovi: CijenaRedak[]): number {
-  const i = redovi.findIndex((r) => /^1\s?(l|kg)$/i.test(r.oznaka));
-  return i >= 0 ? i : 0;
-}
+import { formatDatum, formatEur, type Cijene } from "@/lib/cjenik";
 
 export default function PriceBlock({ cijene }: { cijene: Cijene }) {
-  const iGlavno = izaberiGlavno(cijene.redovi);
-  const glavno = cijene.redovi[iGlavno];
-  const ostala = cijene.redovi.filter((_, i) => i !== iGlavno);
+  // Glavno je prvo pakiranje u adminu (ono prikazano na fotografiji proizvoda).
+  const [glavno, ...ostala] = cijene.redovi;
 
   return (
     <div className="pt-5 border-t border-green-100">
