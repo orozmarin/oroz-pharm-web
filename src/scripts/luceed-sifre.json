@@ -1389,6 +1389,19 @@
   ]
  },
  {
+  "slug": "hussar-od",
+  "luceedArtikli": [
+   {
+    "sifra": "5683",
+    "oznaka": "1 L"
+   },
+   {
+    "sifra": "4589",
+    "oznaka": "100 ml"
+   }
+  ]
+ },
+ {
   "slug": "hussar-star",
   "luceedArtikli": [
    {
@@ -1795,12 +1808,12 @@
   "slug": "sanolac-lamb",
   "luceedArtikli": [
    {
-    "sifra": "13886",
-    "oznaka": "5 kg"
+    "sifra": "3863",
+    "oznaka": "25 kg"
    },
    {
-    "sifra": "3863",
-    "oznaka": "225 g"
+    "sifra": "13886",
+    "oznaka": "5 kg"
    }
   ]
  },
