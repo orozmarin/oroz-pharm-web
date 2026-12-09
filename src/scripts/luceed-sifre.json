@@ -2095,5 +2095,18 @@
     "oznaka": "5 L"
    }
   ]
+ },
+ {
+  "slug": "petrokemija-kan",
+  "luceedArtikli": [
+   {
+    "sifra": "4376",
+    "oznaka": "25 kg"
+   },
+   {
+    "sifra": "579",
+    "oznaka": "600 kg"
+   }
+  ]
  }
 ]
