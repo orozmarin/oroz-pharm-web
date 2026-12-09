@@ -19,14 +19,14 @@ export default function PriceBlock({ cijene }: { cijene: Cijene }) {
       {ostala.length > 0 && (
         <div className="mt-[22px]">
           <p className="pb-1.5 text-sm font-semibold text-[#1a3a1c]">Ostala pakiranja</p>
-          <div className="grid grid-cols-[1fr_auto_auto] gap-x-8 text-[15px] tabular-nums">
-            <span className="border-t border-[#e6f0e3] pb-1 pt-2.5 text-xs text-[#6b7280]">Pakiranje</span>
-            <span className="border-t border-[#e6f0e3] pb-1 pt-2.5 text-right text-xs text-[#6b7280]">Cijena</span>
+          <div className="grid grid-cols-[1fr_auto_auto] text-[15px] tabular-nums">
+            <span className="border-t border-[#e6f0e3] pb-1 pr-8 pt-2.5 text-xs text-[#6b7280]">Pakiranje</span>
+            <span className="border-t border-[#e6f0e3] pb-1 pr-8 pt-2.5 text-right text-xs text-[#6b7280]">Cijena</span>
             <span className="border-t border-[#e6f0e3] pb-1 pt-2.5 text-right text-xs text-[#6b7280]">Bazna cijena</span>
             {ostala.map((r, i) => (
               <div key={`${r.oznaka}-${i}`} className="contents">
-                <span className="border-t border-[#e6f0e3] py-2.5 text-[#374151]">{r.oznaka || "Pakiranje"}</span>
-                <b className="border-t border-[#e6f0e3] py-2.5 text-right font-semibold text-[#1a3a1c]">
+                <span className="border-t border-[#e6f0e3] py-2.5 pr-8 text-[#374151]">{r.oznaka || "Pakiranje"}</span>
+                <b className="border-t border-[#e6f0e3] py-2.5 pr-8 text-right font-semibold text-[#1a3a1c]">
                   {formatEur(r.mpc)}
                 </b>
                 <span className="border-t border-[#e6f0e3] py-2.5 text-right text-[#6b7280]">
