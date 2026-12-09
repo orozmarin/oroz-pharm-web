@@ -77,6 +77,19 @@ export const Products: CollectionConfig = {
       label: 'Upute za primjenu',
     },
     {
+      name: 'luceedArtikli',
+      type: 'array',
+      label: 'Artikli u Luceedu (cijene)',
+      admin: {
+        description:
+          'Šifre artikala iz Luceeda. Cijena i bazna cijena na webu čitaju se iz dnevnog cjenika po šifri. Jedan red po pakiranju.',
+      },
+      fields: [
+        { name: 'sifra', type: 'text', required: true, label: 'Šifra (Luceed)', admin: { description: 'Točno kako piše u cjeniku, npr. 017996 (vodeće nule su bitne).' } },
+        { name: 'oznaka', type: 'text', label: 'Pakiranje', admin: { description: 'Prikazuje se uz cijenu, npr. 1 L, 5 L, 250 ml.' } },
+      ],
+    },
+    {
       name: 'image',
       type: 'upload',
       relationTo: 'media',

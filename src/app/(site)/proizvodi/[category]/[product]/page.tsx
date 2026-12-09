@@ -9,6 +9,8 @@ import { RichText } from "@payloadcms/richtext-lexical/react";
 import type { SerializedEditorState } from "lexical";
 import { cleanText, displayName, getImageUrl } from "@/lib/utils";
 import type { Product } from "@/types/views";
+import PriceBlock from "@/components/products/PriceBlock";
+import { getCijene } from "@/lib/cjenik";
 import RelatedProductsSlider from "@/components/products/RelatedProductsSlider";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbJsonLd, metaDescription, openGraph } from "@/lib/seo";
@@ -84,6 +86,7 @@ export default async function ProductPage({ params }: Props) {
 
   const doc = docs[0];
   if (!doc) notFound();
+  const cijene = await getCijene(doc.luceedArtikli);
 
   // Proizvod se prije otvarao pod bilo kojom kategorijom u adresi, pa je Google
   // vidio više adresa za istu stranicu. Kriva kategorija sad trajno preusmjerava.
@@ -193,6 +196,7 @@ export default async function ProductPage({ params }: Props) {
                 {cleanText(doc.description)}
               </p>
             )}
+            {cijene && <PriceBlock cijene={cijene} />}
             {doc.instructions && (
               <div className="bg-green-900 rounded-2xl px-6 py-5 mt-2">
                 <div className="flex items-center gap-2.5 mb-4">
