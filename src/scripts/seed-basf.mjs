@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
-const API_BASE = process.env.API_BASE ?? 'http://128.140.74.214'
+const API_BASE = process.env.API_BASE ?? 'https://www.orozpharm.hr'
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD
 const IMAGES_DIR =

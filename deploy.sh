@@ -11,9 +11,18 @@
 #
 set -euo pipefail
 
-SERVER="root@128.140.74.214"
-SSH_KEY="$HOME/.ssh/id_ed25519_orozpharm"
-APP_DIR="/var/www/orozpharm"
+# Podaci o serveru stoje u .env.deploy, koji nije u gitu (predložak: deploy.env.example).
+CONFIG_FILE="$(cd "$(dirname "$0")" && pwd)/.env.deploy"
+if [[ ! -f "$CONFIG_FILE" ]]; then
+  echo "✗ Nedostaje .env.deploy. Kopiraj deploy.env.example u .env.deploy i upiši podatke." >&2
+  exit 1
+fi
+# shellcheck source=/dev/null
+. "$CONFIG_FILE"
+: "${SERVER:?SERVER nije postavljen u .env.deploy}"
+: "${SSH_KEY:?SSH_KEY nije postavljen u .env.deploy}"
+: "${APP_DIR:?APP_DIR nije postavljen u .env.deploy}"
+
 PM2_APP="orozpharm"
 BRANCH="main"
 
