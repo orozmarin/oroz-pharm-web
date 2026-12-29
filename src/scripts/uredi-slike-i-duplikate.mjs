@@ -10,7 +10,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const dir = path.dirname(fileURLToPath(import.meta.url))
-const API = process.env.API_BASE ?? 'http://128.140.74.214'
+const API = process.env.API_BASE ?? 'https://www.orozpharm.hr'
 const { ADMIN_EMAIL, ADMIN_PASSWORD } = process.env
 if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {
   console.error('Postavi ADMIN_EMAIL i ADMIN_PASSWORD.')
